@@ -1,14 +1,31 @@
-"""The Houseplant's Long Memory — entry program."""
+"""The Houseplant's Long Memory — entry program.
+
+Writes the selected entry text to /output/entry.txt as UTF-8.
+The gate guard mirrors the competition limits before writing.
+"""
 import os
 
 ENTRY_TEXT = 'I would wave, but this leaf has been drooping since Thursday and, unlike some of us, it keeps its commitments.'
+LIMIT = 200
+
+
+def validate(text: str) -> str:
+    if not text or not text.strip():
+        raise ValueError("entry must not be blank")
+    if len(text) > LIMIT:
+        raise ValueError(f"entry is {len(text)} characters; limit is {LIMIT}")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
+    text.encode("utf-8")
+    return text
 
 
 def main() -> None:
+    text = validate(ENTRY_TEXT)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY_TEXT)
-    print(ENTRY_TEXT)
+        f.write(text)
+    print(text)
 
 
 if __name__ == "__main__":
