@@ -24,8 +24,9 @@ def validate(text: str) -> str:
 
 def main() -> None:
     text = validate(ENTRY_TEXT)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    output_path = "/output/entry.txt"
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
         f.write(text)
     print(text)
 
