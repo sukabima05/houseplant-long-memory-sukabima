@@ -18,6 +18,8 @@ def validate(text: str) -> str:
         raise ValueError(f"entry is {len(text)} characters; limit is {LIMIT}")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if any(ord(ch) < 32 and ch not in "\n\r\t" for ch in text):
+        raise ValueError("entry must not contain control characters")
     text.encode("utf-8")
     return text
 
