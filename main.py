@@ -12,6 +12,8 @@ LIMIT = 200
 def validate(text: str) -> str:
     if not text or not text.strip():
         raise ValueError("entry must not be blank")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if len(text) > LIMIT:
         raise ValueError(f"entry is {len(text)} characters; limit is {LIMIT}")
     if "\n" in text or "\r" in text:
